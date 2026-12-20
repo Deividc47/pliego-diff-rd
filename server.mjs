@@ -4,6 +4,7 @@ import { pathToFileURL } from 'node:url'
 const assets = new Map([['/', 'public/index.html']])
 for (const name of [
   'style.css',
+  'dm.woff2',
   'app.mjs',
   'reader.mjs',
   'pdf-envelope.mjs',
@@ -24,7 +25,7 @@ export function createApp() {
     res.setHeader('X-Content-Type-Options', 'nosniff')
     res.setHeader(
       'Content-Security-Policy',
-      "default-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'",
+      "default-src 'self'; img-src 'self' data:; worker-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'",
     )
     if (req.headers.host !== '127.0.0.1:' + req.socket.localPort) return res.writeHead(403).end()
     if (req.method !== 'GET') return res.writeHead(405).end()
@@ -32,7 +33,13 @@ export function createApp() {
     if (!name) return res.writeHead(404).end()
     try {
       const bytes = await readFile(new URL(name, import.meta.url))
-      const mime = { html: 'text/html', css: 'text/css', mjs: 'text/javascript', pdf: 'application/pdf' }
+      const mime = {
+        woff2: 'font/woff2',
+        html: 'text/html',
+        css: 'text/css',
+        mjs: 'text/javascript',
+        pdf: 'application/pdf',
+      }
       res.writeHead(200, { 'Content-Type': mime[name.split('.').pop()] }).end(bytes)
     } catch {
       res.writeHead(404).end()
