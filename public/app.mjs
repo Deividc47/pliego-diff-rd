@@ -39,6 +39,7 @@ function clear(message = 'Selecciona dos PDF con texto') {
   delete result.dataset.status
   for (const side of sides) {
     side.turn++
+    side.at('.alternatives').replaceChildren()
     side.time.textContent = ''
     side.time.removeAttribute('datetime')
     side.at('.paper').classList.remove('large')
@@ -83,7 +84,7 @@ async function draw(side, doc, hit, n, signal) {
   canvas.width = view.width
   canvas.height = view.height
   const ctx = canvas.getContext('2d')
-  await p.render({ canvasContext: ctx, viewport: view, annotationMode: 0 }).promise
+  await p.render({ canvasContext: ctx, viewport: view }).promise
   if (signal.aborted || side.turn !== turn) return
   if (hit?.page === n) {
     const [x, y, r, b] = hit.box
@@ -93,6 +94,9 @@ async function draw(side, doc, hit, n, signal) {
   }
   const at = side.at
   canvas.setAttribute('aria-label', side.role + ' · Página ' + n)
+  at('blockquote').textContent = hit
+    ? 'Pág. ' + hit.page + ' · ' + hit.quote
+    : 'Sin fila de recepción identificada'
   at('canvas').replaceWith(canvas)
   center(at)
   at('output').textContent = n + ' / ' + doc.pdf.numPages
@@ -150,7 +154,17 @@ $('#compare').onclick = async () => {
         side.time.dateTime = cite.at
         side.time.textContent = Number(date) + ' ' + label + ' ' + year + ' · ' + hour
       }
-      side.at('blockquote').textContent = hit ? 'Pág. ' + hit.page + ' · ' + hit.quote : ''
+      if (doc.info.hits.length > 1) {
+        for (const [k, alternative] of doc.info.hits.entries()) {
+          const link = document.createElement('button')
+          link.textContent = 'Fila ' + (k + 1) + ' · pág. ' + alternative.page
+          link.onclick = () =>
+            draw(side, doc, alternative, alternative.page, signal).catch(() => {
+              if (!signal.aborted) clear('No se pudo dibujar la página. Vuelve a comparar.')
+            })
+          side.at('.alternatives').append(link)
+        }
+      }
       await draw(side, doc, hit, hit?.page || 1, signal)
     }
     signal.throwIfAborted()

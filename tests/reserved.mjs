@@ -45,7 +45,12 @@ export async function reserved(browser, page) {
     const pages = await page.locator('output').allTextContents()
     const cites = await page.locator('blockquote').allTextContents()
     const normalize = (s) => s.replace(/\s+/g, ' ').trim()
+    const title = await page.locator('#state').innerText()
     const evidence =
+      title === { same: 'Sin cambio en el cierre', changed: 'Cambió el cierre' }[status] &&
+      (await page.locator('time:visible').count()) === 2 &&
+      (await page.locator('blockquote:visible').count()) === 2 &&
+      (await page.locator('canvas:visible').count()) === 2 &&
       pages[0] === '2 / 2' &&
       pages[1] === '1 / 1' &&
       dates.every((d, i) => visible[i] === Number(d.slice(8, 10)) + ' jun 2026 · ' + d.slice(11)) &&

@@ -76,6 +76,24 @@ export async function exercise(browser, p) {
     )
   }
 
+  const rival = await browser.newPage()
+  try {
+    await rival.setContent(
+      '<p>DEMO-CP-BS-2026-001</p><p>Recepción de ofertas 12/05/2026 14:30</p><p style="break-before:page">Recepción de ofertas 13/05/2026 14:30</p>',
+    )
+    await q('input')
+      .last()
+      .setInputFiles(file(await rival.pdf()))
+    await q('#compare').click()
+    await wait('review')
+    const options = q('article').last().locator('.alternatives button')
+    assert.equal(await options.count(), 2)
+    await options.last().click()
+    await p.waitForFunction(() => document.querySelectorAll('output')[1].textContent === '2 / 2')
+    assert.match(await q('blockquote').last().innerText(), /13\/05/)
+  } finally {
+    await rival.close()
+  }
   const other = await make(browser, 'B', '14/05/2026 11:00', false, 'TEST-CP-BS-2026-002')
   await q('input').last().setInputFiles(file(other))
   await q('#compare').click()

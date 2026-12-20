@@ -113,3 +113,31 @@ test('el identificador solo se acepta completo', () => {
   p.items[2].text = 'ABC1-CP-BS-2025-006'
   assert.equal(inspect([p]).id, 'ABC1-CP-BS-2025-006')
 })
+test('la celda de apertura en una tabla numerada queda fuera del cierre', () => {
+  const p = table([])
+  p.items[6].text = '4. Recepción de ofertas'
+  p.items.splice(
+    8,
+    2,
+    t('12/05/2026', 300, 112),
+    t('15:00', 300, 157),
+    t('5. Apertura de ofertas', 20, 162),
+  )
+  assert.equal(inspect([p]).cite, null)
+})
+test('una hora de inicio o subsanación en la misma línea no es un cierre', () => {
+  for (const v of [
+    '12/05/2026 09:00 hasta las 11',
+    '12/05/2026 · Subsanación 15:30',
+    '12/05/2026 09:00 a 11 horas',
+    '12/05/2026 14:00 o 16 h',
+    '12/05/2026 Consultas 13:00',
+  ])
+    assert.equal(inspect([page(v)]).cite, null, v)
+})
+test('una anotación de tachado en la página candidata exige cotejo', () => {
+  const p = page('12/05/2026 14:30')
+  const r = inspect([{ ...p, struck: true }])
+  assert.equal(r.cite, null)
+  assert.match(r.reason, /tachad/)
+})

@@ -51,6 +51,7 @@ function tableBand(rows, i) {
   const label = band.flatMap((r) => r.parts.filter((p) => p.x < split))
   const value = []
   for (const r of band) {
+    if (next && next.y - r.y < r.y - row.y && r.y > row.y + 3) break
     const items = r.parts.filter((p) => p.x >= split)
     if (/^apertura\b/i.test(items[0]?.text.trim())) break
     value.push(...items)
@@ -78,7 +79,7 @@ function evidence(page, parts) {
   const quote = text.split(/(?<!y )\bapertura\b/i)[0].trim()
   const s = fold(quote)
   const unsafe =
-    /tachad|anulad|sin efecto|por definir|pendiente|desde\b|a partir de\b|inicio\b|cancelad|prorrogad[oa] sin/.test(
+    /subsanacion|consultas?\b|visitas?\b|evaluacion\b|tachad|anulad|sin efecto|por definir|pendiente|desde\b|a partir de\b|inicio\b|cancelad|prorrogad[oa] sin/.test(
       s,
     )
   const combined = s.includes('recepcion y apertura') && !s.includes('hasta')
@@ -110,13 +111,16 @@ export function inspect(pages) {
     }
   }
   const id = ids.size === 1 ? [...ids][0] : null
-  const cite = id && hits.length === 1 && hits[0].at ? hits[0] : null
+  const struck = pages.some((p) => p.struck && hits.some((h) => h.page === p.page))
+  const cite = !struck && id && hits.length === 1 && hits[0].at ? hits[0] : null
   const reason = !id
     ? 'Identificador ausente o ambiguo'
-    : !hits.length
-      ? 'No se localizó la recepción'
-      : !cite
-        ? 'La fila no permite fijar un cierre único'
-        : null
+    : struck
+      ? 'Hay una anotación de tachado en la página. Verifica el plazo.'
+      : !hits.length
+        ? 'No se localizó la recepción'
+        : !cite
+          ? 'La fila no permite fijar un cierre único'
+          : null
   return { id, cite, reason, hits }
 }

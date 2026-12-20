@@ -9,6 +9,7 @@ export function stamp(text) {
   const remainder = s.replace(dates[0][0], '')
   if (/\b\d{1,4}(?:[\/-]\d{1,2}|\s+de\s+[a-z]+)/.test(remainder)) return null
   const tail = s.slice(times[0].index + times[0][0].length)
+  if (/\bhasta\b|\b(?:a|o)\s+(?:las\s+)?\d|\d+\s*h(?:oras?)?\b/.test(tail)) return null
   if (/^:\d|^\s*[ap]\s*\.?(?:\s|$)/.test(tail)) return null
   const [, day, mm, name, year] = dates[0]
   const month = mm ? +mm : months.indexOf(name) + 1

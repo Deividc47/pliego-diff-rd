@@ -46,6 +46,7 @@ export async function read(file, signal) {
       signal.throwIfAborted()
       const page = await pdf.getPage(n)
       const view = page.getViewport({ scale: 1 })
+      const struck = (await page.getAnnotations()).some((a) => a.subtype === 'StrikeOut')
       const stream = page.streamTextContent().getReader()
       const items = []
       let count = 0
@@ -66,7 +67,7 @@ export async function read(file, signal) {
         await stream.cancel().catch(() => {})
         page.cleanup()
       }
-      pages.push({ page: n, items })
+      pages.push({ page: n, items, struck })
     }
     if (!pages.some((p) => p.items.length)) throw Error('PDF sin texto seleccionable')
     return { pdf, pages, close }
