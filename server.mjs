@@ -13,7 +13,7 @@ for (const name of [
 ])
   assets.set('/' + name, 'public/' + name)
 for (const name of ['pdf.min.mjs', 'pdf.worker.min.mjs'])
-  assets.set('/' + name, 'node_modules/pdfjs-dist/build/' + name)
+  assets.set('/' + name, 'node_modules/pdfjs-dist/legacy/build/' + name)
 for (const pair of ['change', 'same', 'doubt'])
   for (const role of ['a', 'b']) {
     const path = '/demo/' + pair + '-' + role + '.pdf'

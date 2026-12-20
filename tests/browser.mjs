@@ -10,6 +10,9 @@ try {
   browser = await chromium.launch()
   const page = await browser.newPage({ viewport: { width: 1360, height: 900 } })
   const errors = []
+  page.on('console', (m) => {
+    if (m.text().includes('TypeError:')) errors.push(m.text())
+  })
   page.on('pageerror', (e) => errors.push(e.message))
   page.on('request', (r) => {
     if (!r.url().startsWith(origin + '/') || r.method() !== 'GET') errors.push(r.url())
@@ -29,7 +32,7 @@ try {
   }
   assert.deepEqual(errors, [])
 } catch (e) {
-  console.error(e.message)
+  console.error(e.stack)
   process.exitCode = 2
 } finally {
   await browser?.close()
