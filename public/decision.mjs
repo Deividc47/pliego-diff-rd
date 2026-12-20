@@ -18,7 +18,7 @@ export function stamp(text) {
   const date = new Date(Date.UTC(+year, month - 1, +day))
   if (date.getUTCMonth() !== month - 1 || date.getUTCDate() !== +day) return null
   const hour = mer ? (+hh % 12) + (mer === 'p' ? 12 : 0) : +hh
-  return date.toISOString().slice(0, 10) + 'T' + String(hour).padStart(2, '0') + ':' + (hh.length === 1 ? min[0] + '0' : min)
+  return date.toISOString().slice(0, 10) + 'T' + String(hour).padStart(2, '0') + ':' + min
 }
 export function compare(a, b) {
   const stop = (status, reason) => ({ status, reason, before: null, after: null })
