@@ -13,7 +13,7 @@ function lines(items) {
 const receipt =
   /^(?:\d+[.)]\s*)?(?:(?:fecha (?:limite )?(?:de|para)|plazo (?:de|para)) (?:la )?)?recepcion (?:y apertura )?de (?:las )?ofertas\b/
 const activity =
-  /^(?:\d+[.)]\s|apertura\b|recepcion de\b|consultas?\b|visita\b|subsanacion\b|evaluacion\b|verificacion\b|adjudicacion\b)/
+  /^(?:\d+[.)]\s|apertura\b|recepcion de\b|consultas?\b|visitas?\b|plazo\b|inicio\b|subsanacion\b|evaluacion\b|verificacion\b|adjudicacion\b)/
 
 // A centered activity label can be lower than the date in its adjacent column.
 // Only expand upward within a numbered schedule with an identified right column.
@@ -44,7 +44,9 @@ function tableBand(rows, i) {
   const top = before.slice(prev).findLast(left).y
   const next = rows.slice(i + 1).find((r) => left(r) && activity.test(fold(r.text)))
   const band = rows.filter(
-    (r) => r.y > Math.max(top + 2, row.y - 55) && r.y < Math.min(next?.y - 3 || Infinity, row.y + 65),
+    (r) =>
+      r.y > Math.max(top + 2, date.y + 3, row.y - 55) &&
+      r.y < Math.min(next?.y - 3 || Infinity, row.y + 65),
   )
   const label = band.flatMap((r) => r.parts.filter((p) => p.x < split))
   const value = []
@@ -61,6 +63,8 @@ function simpleBand(rows, i) {
   for (let j = i + 1; j < rows.length; j++) {
     const row = rows[j]
     if (row.y - rows[j - 1].y > 22 || activity.test(fold(row.text))) break
+    const next = rows[j + 1]
+    if (next && activity.test(fold(next.text)) && next.y - row.y < row.y - rows[i].y) break
     result.push(...row.parts)
   }
   return result
@@ -74,7 +78,7 @@ function evidence(page, parts) {
   const quote = text.split(/(?<!y )\bapertura\b/i)[0].trim()
   const s = fold(quote)
   const unsafe =
-    /tachad|anulad|sin efecto|por definir|pendiente|desde las|a partir de las|cancelad|prorrogad[oa] sin/.test(
+    /tachad|anulad|sin efecto|por definir|pendiente|desde\b|a partir de\b|inicio\b|cancelad|prorrogad[oa] sin/.test(
       s,
     )
   const combined = s.includes('recepcion y apertura') && !s.includes('hasta')
@@ -98,8 +102,9 @@ export function inspect(pages) {
     const rows = lines(items).filter((r) => !/^pagina \d+ de \d+$/i.test(fold(r.text)))
     for (const [i, row] of rows.entries()) {
       const text = row.text.replace(/\s+/g, ' ')
-      for (const id of text.toUpperCase().match(/\b[A-Z]{2,12}(?:-[A-Z]{2,10}){1,4}-\d{4}-\d{2,6}\b/g) ||
-        [])
+      for (const id of text
+        .toUpperCase()
+        .match(/(?<![\w-])[A-Z][A-Z0-9]{1,14}(?:-[A-Z]{2,10}){1,4}-\d{4}-\d{2,6}(?![\w-])/g) || [])
         ids.add(id)
       if (receipt.test(fold(text))) hits.push(evidence(page, tableBand(rows, i) || simpleBand(rows, i)))
     }

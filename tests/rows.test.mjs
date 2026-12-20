@@ -81,3 +81,35 @@ test('el pie de página no forma parte de una cita', () => {
   p.items.push(t('Página 2 de 10', 460, 165))
   assert.doesNotMatch(inspect([p]).cite.quote, /Página/)
 })
+test('no tomar el inicio o el plazo de una actividad vecina', () => {
+  const label = t('Recepción de ofertas', 20, 60)
+  const r = (...items) =>
+    inspect([{ page: 1, items: [t('DOC-CP-BS-2026-001', 10, 10), label, ...items] }])
+  for (const text of [
+    'Plazo de subsanación',
+    'Visitas técnicas',
+    'Evaluación de ofertas',
+    'Inicio de recepción',
+    'desde',
+    'a partir de',
+  ]) {
+    assert.equal(r(t(text + ' 12/05/2026 10:00', 20, 74)).cite, null, text)
+  }
+  assert.equal(
+    r(t('12/05/2026', 300, 60), t('15:00', 300, 80), t('5. Apertura de ofertas', 20, 85)).cite,
+    null,
+  )
+})
+test('una fecha de consultas desplazada no pasa a recepción', () => {
+  const p = table([])
+  p.items[4].text = '12/05/2026 10:00'
+  p.items[4].y = 61
+  p.items[6].text = '4. Recepción de ofertas'
+  p.items.splice(5, 1)
+  assert.equal(inspect([p]).cite, null)
+})
+test('el identificador solo se acepta completo', () => {
+  const p = page('12/05/2026 14:30')
+  p.items[2].text = 'ABC1-CP-BS-2025-006'
+  assert.equal(inspect([p]).id, 'ABC1-CP-BS-2025-006')
+})

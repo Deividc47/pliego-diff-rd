@@ -35,3 +35,7 @@ test('no aceptar segundos, horas inválidas ni sufijos incompletos', () => {
     assert.equal(stamp('02/09/2025 ' + s), null, s)
   assert.equal(stamp('29/02/2024 00:00'), '2024-02-29T00:00')
 })
+test('otras fechas compiten aunque no se puedan normalizar', () => {
+  for (const other of ['2026-05-15', '13 de mayo del 2026', '14-05-26', '14/05'])
+    assert.equal(stamp('12/05/2026 14:30 o ' + other), null)
+})

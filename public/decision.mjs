@@ -6,6 +6,8 @@ export function stamp(text) {
   const dates = [...s.matchAll(/\b(\d{1,2})(?:\/(\d{1,2})\/| de ([a-z]+) de )(\d{4})\b/g)]
   const times = [...s.matchAll(/\b(\d{1,2}):(\d{2})\b(?:\s*([ap])\.?\s*m\b\.?)?/g)]
   if (dates.length !== 1 || times.length !== 1) return null
+  const remainder = s.replace(dates[0][0], '')
+  if (/\b\d{1,4}(?:[\/-]\d{1,2}|\s+de\s+[a-z]+)/.test(remainder)) return null
   const tail = s.slice(times[0].index + times[0][0].length)
   if (/^:\d|^\s*[ap]\s*\.?(?:\s|$)/.test(tail)) return null
   const [, day, mm, name, year] = dates[0]
