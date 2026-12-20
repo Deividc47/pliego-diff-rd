@@ -49,3 +49,13 @@ Se consultaron el [pliego RI-CP-BS-2025-006, páginas físicas 6 y 7](https://ri
 Los 20 pares son sintéticos y comparten una familia de plantillas. El expediente del Registro Inmobiliario se utilizó para ajustar la lectura de columnas y comprobarla. No es una prueba ciega. El conjunto no mide precisión en todos los procesos dominicanos. La detección de tachaduras se limita a anotaciones PDF identificables como `StrikeOut` y señales de texto. Verificar siempre la fuente original.
 
 La validación siguiente requiere a dos proveedores y dos revisores, 20 pares reales etiquetados de forma independiente y mediciones de búsqueda manual frente a revisión asistida. Estas entrevistas y mediciones de campo siguen pendientes.
+
+## Validación de GitHub Actions
+
+El 20 de diciembre de 2026 se activó la protección de `main` con el control obligatorio **Pliego / Fechas y fuentes** de GitHub Actions, también para administradores. La [primera ejecución de referencia](https://github.com/Deividc47/pliego-diff-rd/actions/runs/50677002619/job/156373781412) superó los 20 casos.
+
+En la [solicitud #1](https://github.com/Deividc47/pliego-diff-rd/pull/1), el [cambio de prueba](https://github.com/Deividc47/pliego-diff-rd/pull/1/commits/00bf09f5c563bec77763f4c202bb82213372e28c) alteró una sola línea del normalizador de horas. La aplicación perdió el último dígito de los minutos al leer horas de un dígito. Se conservaron intactos los PDF de entrada, la clave, el evaluador y el flujo de CI.
+
+La [ejecución con la regresión](https://github.com/Deividc47/pliego-diff-rd/actions/runs/50677106226/job/156374122970) pasó las 17 pruebas unitarias y las pruebas de interfaz. En C10, Chromium mostró las 09:40 para el 23 de junio de 2026, cinco minutos antes del cierre de la enmienda. Se cumplieron ambos mínimos con 9/10 cambios y 10/10 igualdades, pero `npm run check` devolvió 1 por ese único error crítico. La solicitud estaba lista para revisión y sin conflictos. GitHub devolvió `mergeStateStatus=BLOCKED` y el único control obligatorio figuraba como `FAILURE`.
+
+La [ejecución corregida](https://github.com/Deividc47/pliego-diff-rd/actions/runs/50677221835/job/156374497589) conservó las 09:45, reconoció 10/10 cambios y 10/10 igualdades y terminó con cero críticos. GitHub informó `SUCCESS` y `mergeStateStatus=CLEAN` con la misma protección. La prueba de la solicitud modificó el lector de la aplicación. El comando local `--mutate` descrito arriba se limita a alterar un resultado después de la lectura.

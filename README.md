@@ -10,6 +10,10 @@ En la demo, la entrega pasa del **12 de mayo a las 14:30** al **14 de mayo a las
 
 ![Comparación de dos PDF ficticios con sus fechas y filas de recepción resaltadas](docs/imagenes/comparacion.png)
 
+> **Un solo error puede bloquear una actualización.** En la [solicitud #1](https://github.com/Deividc47/pliego-diff-rd/pull/1), el lector mostró 09:40 en lugar de 09:45. Aunque acertó 19 de 20 casos, GitHub bloqueó la fusión en `main`. Al recuperar los cinco minutos, los 20 casos pasaron.
+>
+> [Ver el bloqueo](https://github.com/Deividc47/pliego-diff-rd/actions/runs/50677106226/job/156374122970) · [Ver la corrección aprobada](https://github.com/Deividc47/pliego-diff-rd/actions/runs/50677221835/job/156374497589)
+
 ## Del PDF a una respuesta verificable
 
 Una tabla puede colocar la hora encima del rótulo de su actividad o dividir una fila entre dos páginas. Leer el texto de corrido puede mezclar la entrega con la apertura. Pliego al Día conserva las posiciones de los fragmentos y deja la decisión en manos del proveedor cuando hay varias interpretaciones.
