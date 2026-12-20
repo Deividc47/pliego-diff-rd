@@ -12,4 +12,4 @@ La huella SHA-256 del validador de Orbit es `0a3b04a670d1c86f7082c96e7cc29b0057b
 
 Los seis PDF de [public/demo](public/demo) son ficticios y proceden de [scripts/samples.mjs](scripts/samples.mjs). Los pares de junio se generan en memoria desde [tests/reserved.mjs](tests/reserved.mjs). No contienen datos de clientes. Las capturas se hicieron con documentos ficticios. Los dos documentos públicos del [contraste externo](docs/aceptacion.md) se consultaron por separado y no se distribuyen con el piloto.
 
-La agrupación de filas, las reglas para fechas y horas, la revisión conservadora y la evaluación son código local. No se entrenó ni se invocó un modelo. Antes de distribuir las piezas propias de Orbit, confirmar permisos de reutilización y conservar los avisos de terceros.
+La agrupación de filas, las reglas para fechas y horas, la revisión conservadora y la evaluación son código local. No se entrenó ni se invocó un modelo. El historial de Orbit atribuye el validador a Deivid Castillo. El repositorio conserva el aviso de licencia de DM Sans.

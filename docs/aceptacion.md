@@ -4,7 +4,7 @@
 
 ## Resultado reproducible
 
-Exportamos los archivos versionados con `git archive HEAD` a un directorio temporal sin proyectos hermanos. Instalamos desde el archivo de bloqueo con `npm ci --offline` y caché local, usando Chromium ya instalado. Los [comandos para un equipo nuevo](../README.md#verificar-el-piloto) incluyen la instalación del navegador.
+Exportamos los archivos versionados con `git archive HEAD` a un directorio temporal sin proyectos hermanos. Instalamos desde el archivo de bloqueo con `npm ci --offline` y caché local, usando Chromium ya instalado. Los [comandos para un equipo nuevo](../README.md#resultados-y-pruebas) incluyen la instalación del navegador.
 
 - `npm test` pasó 17/17 pruebas de límites, fechas, tablas y política de aceptación.
 - `npm run test:ui` pasó en 1360 × 900 y 390 × 900. Se probaron los tres ejemplos, archivos propios, navegación, lupa, vuelta a la fuente, filas rivales, reemplazo durante una lectura y limpieza. Se rechazaron archivos idénticos, truncados, sin texto, ausentes y procesos distintos. No se detectaron peticiones externas de la aplicación. Las rutas de prueba dieron 404 y el método POST dio 405.
@@ -48,4 +48,4 @@ Se consultaron el [pliego RI-CP-BS-2025-006, páginas físicas 6 y 7](https://ri
 
 Los 20 pares son sintéticos y comparten una familia de plantillas. El expediente del Registro Inmobiliario se utilizó para ajustar la lectura de columnas y comprobarla. No es una prueba ciega. El conjunto no mide precisión en todos los procesos dominicanos. La detección de tachaduras se limita a anotaciones PDF identificables como `StrikeOut` y señales de texto. Verificar siempre la fuente original.
 
-La validación siguiente requiere a dos proveedores y dos revisores, 20 pares reales etiquetados de forma independiente y mediciones de búsqueda manual frente a revisión asistida. No se han realizado esas entrevistas ni se ha publicado el proyecto. El [flujo de CI](../.github/workflows/pliego.yml) se incluye para una etapa posterior.
+La validación siguiente requiere a dos proveedores y dos revisores, 20 pares reales etiquetados de forma independiente y mediciones de búsqueda manual frente a revisión asistida. Estas entrevistas y mediciones de campo siguen pendientes.
