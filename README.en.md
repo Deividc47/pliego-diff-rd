@@ -10,6 +10,10 @@ In the demo, the closing time moves from May 12 at 14:30 to May 14 at 11:00. The
 
 ![Two synthetic schedules with highlighted submission deadlines](docs/imagenes/comparacion.png)
 
+> **One wrong deadline can block a release.** In [pull request #1](https://github.com/Deividc47/pliego-diff-rd/pull/1), the reader showed 09:40 instead of 09:45. GitHub blocked the merge into `main` despite 19 correct results out of 20. Restoring the timestamp cleared all 20 checks in the evaluation.
+>
+> [Blocked run](https://github.com/Deividc47/pliego-diff-rd/actions/runs/50677106226/job/156374122970) · [Passing run](https://github.com/Deividc47/pliego-diff-rd/actions/runs/50677221835/job/156374497589)
+
 ## Run locally
 
 Use **Node.js 22.14+** and npm. Six example PDFs are included. After installation, the app runs offline without API keys.
