@@ -1,6 +1,6 @@
 # Pliego al Día · Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
+> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [x]`) syntax for tracking.
 
 **Goal:** Ayudar a un proveedor dominicano a verificar si cambió el cierre de recepción de ofertas entre dos PDF del mismo proceso, con evidencia directa en ambos documentos.
 
@@ -12,7 +12,9 @@
 
 [Diseño aprobado](../specs/2026-12-20-pliego-al-dia-design.md) · [Anexo técnico con ejemplos completos por tarea](2026-12-20-pliego-al-dia-anexo.md)
 
-**Estado a 20 de diciembre de 2026.** Diseño aprobado. Plan pendiente de ejecución. Los archivos y comandos siguientes son instrucciones para la fase de desarrollo. Las cifras son metas. El repositorio permanece local.
+**Estado a 20 de diciembre de 2026.** Piloto técnico ejecutado en local. [Registro de aceptación](../../aceptacion.md) · [Guía de uso](../../../README.md). El presupuesto de horas es una estimación. Las pruebas con proveedores quedan fuera de esta entrega.
+
+El anexo conserva la propuesta inicial. Los archivos del repositorio incorporan los ajustes verificados de columnas, tachados y navegación. La instalación usó Chromium ya disponible en el equipo.
 
 ## El primer minuto de la demo
 
@@ -82,73 +84,73 @@ Cada casilla representa una acción concreta. Trabajar en una rama `codex/pliego
 
 [Archivos y pruebas de la tarea 1](2026-12-20-pliego-al-dia-anexo.md#t1)
 
-- [ ] Crear la rama con `git switch -c codex/pliego-piloto`. Comprobar con `git status -sb` que solo contiene documentación.
-- [ ] Crear las carpetas indicadas en T1 y `tests/reader.test.mjs`. Ejecutar `node --test tests/reader.test.mjs` y confirmar que falta el módulo del lector.
-- [ ] Fijar las dependencias, generar el archivo de bloqueo e instalar Chromium. Verificar que la biblioteca y el worker vienen de la misma versión.
-- [ ] Importar el validador fijado por commit, verificar su huella y completar el lector con límites de 10 MiB, 100 páginas y 100,000 caracteres por página.
-- [ ] Servir exclusivamente los recursos enumerados. Rechazar métodos de carga y rutas privadas, incluidos los archivos de pruebas.
-- [ ] Repetir `node --test tests/reader.test.mjs`. Exigir éxito en los límites y rechazo del exceso. Guardar con `git add .gitignore package*.json server.mjs public tests/reader.test.mjs && git commit -m "feat: abrir documentos con recursos locales y límites"`.
+- [x] Crear la rama con `git switch -c codex/pliego-piloto`. Comprobar con `git status -sb` que solo contiene documentación.
+- [x] Crear las carpetas indicadas en T1 y `tests/reader.test.mjs`. Ejecutar `node --test tests/reader.test.mjs` y confirmar que falta el módulo del lector.
+- [x] Fijar las dependencias, generar el archivo de bloqueo e instalar Chromium. Verificar que la biblioteca y el worker vienen de la misma versión.
+- [x] Importar el validador fijado por commit, verificar su huella y completar el lector con límites de 10 MiB, 100 páginas y 100,000 caracteres por página.
+- [x] Servir exclusivamente los recursos enumerados. Rechazar métodos de carga y rutas privadas, incluidos los archivos de pruebas.
+- [x] Repetir `node --test tests/reader.test.mjs`. Exigir éxito en los límites y rechazo del exceso. Guardar con `git add .gitignore package*.json server.mjs public tests/reader.test.mjs && git commit -m "feat: abrir documentos con recursos locales y límites"`.
 
 ### 2. Definir el veredicto antes de interpretar tablas
 
 [Archivos y pruebas de la tarea 2](2026-12-20-pliego-al-dia-anexo.md#t2)
 
-- [ ] Crear `tests/decision.test.mjs` con un cambio solo de hora, igualdad, fechas imposibles, evidencia ausente y procesos cruzados.
-- [ ] Ejecutar `node --test tests/decision.test.mjs`. Confirmar fallo por la ausencia de `decision.mjs`.
-- [ ] Crear `public/decision.mjs`. Parsear mes escrito, día/mes/año, mediodía y medianoche. Comprobar el calendario sin permitir que JavaScript corrija días imposibles.
-- [ ] Devolver revisión si falta información y descartar resultados de códigos distintos. Separar una duda de contenido de un error de archivo.
-- [ ] Repetir `node --test tests/decision.test.mjs` hasta que todas las aserciones se cumplan. Ejecutar `git add public/decision.mjs tests/decision.test.mjs && git commit -m "feat: comparar cierres documentados sin inferir plazos"`.
+- [x] Crear `tests/decision.test.mjs` con un cambio solo de hora, igualdad, fechas imposibles, evidencia ausente y procesos cruzados.
+- [x] Ejecutar `node --test tests/decision.test.mjs`. Confirmar fallo por la ausencia de `decision.mjs`.
+- [x] Crear `public/decision.mjs`. Parsear mes escrito, día/mes/año, mediodía y medianoche. Comprobar el calendario sin permitir que JavaScript corrija días imposibles.
+- [x] Devolver revisión si falta información y descartar resultados de códigos distintos. Separar una duda de contenido de un error de archivo.
+- [x] Repetir `node --test tests/decision.test.mjs` hasta que todas las aserciones se cumplan. Ejecutar `git add public/decision.mjs tests/decision.test.mjs && git commit -m "feat: comparar cierres documentados sin inferir plazos"`.
 
 ### 3. Reconstruir la fila correcta
 
 [Archivos y pruebas de la tarea 3](2026-12-20-pliego-al-dia-anexo.md#t3)
 
-- [ ] Crear `tests/rows.test.mjs` con el contenido deliberadamente desordenado. Ejecutar `node --test tests/rows.test.mjs` y comprobar el fallo inicial.
-- [ ] Crear `public/rows.mjs`. Agrupar por línea visual, ordenar por posición y asociar la celda del plazo con el rótulo de recepción.
-- [ ] Delimitar la actividad siguiente. Comprobar el corte antes de apertura y la negativa a saltar entre páginas para completar una hora.
-- [ ] Rechazar dos valores rivales, una fila sin hora y una identificación de proceso ambigua. Observar que en los tres casos siga disponible la pista para revisión.
-- [ ] Ejecutar `npm test`. Solo continuar si la apertura de las 15:00 jamás se propone como cierre de las 14:30. Guardar con `git add public/rows.mjs tests/rows.test.mjs && git commit -m "feat: vincular cada plazo a su fila y página"`.
+- [x] Crear `tests/rows.test.mjs` con el contenido deliberadamente desordenado. Ejecutar `node --test tests/rows.test.mjs` y comprobar el fallo inicial.
+- [x] Crear `public/rows.mjs`. Agrupar por línea visual, ordenar por posición y asociar la celda del plazo con el rótulo de recepción.
+- [x] Delimitar la actividad siguiente. Comprobar el corte antes de apertura y la negativa a saltar entre páginas para completar una hora.
+- [x] Rechazar dos valores rivales, una fila sin hora y una identificación de proceso ambigua. Observar que en los tres casos siga disponible la pista para revisión.
+- [x] Ejecutar `npm test`. Solo continuar si la apertura de las 15:00 jamás se propone como cierre de las 14:30. Guardar con `git add public/rows.mjs tests/rows.test.mjs && git commit -m "feat: vincular cada plazo a su fila y página"`.
 
 ### 4. Revisar las dos fuentes en pantalla
 
 [Archivos y pruebas de la tarea 4](2026-12-20-pliego-al-dia-anexo.md#t4)
 
-- [ ] Crear la prueba de navegación de `tests/browser.mjs` en modo básico. Ejecutar `node tests/browser.mjs --shell` y observar que la página aún no ofrece ambos campos.
-- [ ] Crear `public/index.html` y `public/style.css`. Reservar dos lectores con nombres de archivo, cita, controles anterior y siguiente y acceso a la fuente. Apilar a 390 px.
-- [ ] Crear `public/app.mjs`. Al cambiar un archivo, invalidar el turno en curso, cerrar lectores y borrar citas y lienzos anteriores. Ignorar respuestas tardías.
-- [ ] Al comparar, dibujar cada página física y resaltar su área. Insertar texto con `textContent`. Si una entrada falla, señalar el rol y no mostrar una fecha.
-- [ ] Repetir `node tests/browser.mjs --shell`. Verificar dos entradas, servidor local, rutas privadas inaccesibles y cero peticiones externas. Guardar con `git add public tests/browser.mjs && git commit -m "feat: cotejar las dos páginas en el navegador"`.
+- [x] Crear la prueba de navegación de `tests/browser.mjs` en modo básico. Ejecutar `node tests/browser.mjs --shell` y observar que la página aún no ofrece ambos campos.
+- [x] Crear `public/index.html` y `public/style.css`. Reservar dos lectores con nombres de archivo, cita, controles anterior y siguiente y acceso a la fuente. Apilar a 390 px.
+- [x] Crear `public/app.mjs`. Al cambiar un archivo, invalidar el turno en curso, cerrar lectores y borrar citas y lienzos anteriores. Ignorar respuestas tardías.
+- [x] Al comparar, dibujar cada página física y resaltar su área. Insertar texto con `textContent`. Si una entrada falla, señalar el rol y no mostrar una fecha.
+- [x] Repetir `node tests/browser.mjs --shell`. Verificar dos entradas, servidor local, rutas privadas inaccesibles y cero peticiones externas. Guardar con `git add public tests/browser.mjs && git commit -m "feat: cotejar las dos páginas en el navegador"`.
 
 ### 5. Recorrido reproducible con PDF
 
 [Archivos y pruebas de la tarea 5](2026-12-20-pliego-al-dia-anexo.md#t5)
 
-- [ ] Crear `tests/exercise.mjs` y ejecutar `npm run test:ui`. Verificar el fallo inicial por ausencia del generador de PDF.
-- [ ] Crear `scripts/samples.mjs` y generar los tres pares de desarrollo con `npm run samples`. Inspeccionar visualmente la página y las horas de cada ejemplo.
-- [ ] Probar ambas rutas de entrada, la navegación y el reemplazo durante la lectura. Confirmar que el caso ambiguo no hereda la propuesta anterior.
-- [ ] Ejecutar `npm run test:ui` a 1360 y 390 px. Confirmar lienzos visibles, texto legible y ausencia de desbordamiento de página. Probar un archivo truncado, bytes idénticos y ausencia de capa de texto.
-- [ ] Ejecutar `git add scripts/samples.mjs public/demo tests/browser.mjs tests/exercise.mjs && git commit -m "test: cubrir cambio igualdad y duda con PDF reproducibles"`.
+- [x] Crear `tests/exercise.mjs` y ejecutar `npm run test:ui`. Verificar el fallo inicial por ausencia del generador de PDF.
+- [x] Crear `scripts/samples.mjs` y generar los tres pares de desarrollo con `npm run samples`. Inspeccionar visualmente la página y las horas de cada ejemplo.
+- [x] Probar ambas rutas de entrada, la navegación y el reemplazo durante la lectura. Confirmar que el caso ambiguo no hereda la propuesta anterior.
+- [x] Ejecutar `npm run test:ui` a 1360 y 390 px. Confirmar lienzos visibles, texto legible y ausencia de desbordamiento de página. Probar un archivo truncado, bytes idénticos y ausencia de capa de texto.
+- [x] Ejecutar `git add scripts/samples.mjs public/demo tests/browser.mjs tests/exercise.mjs && git commit -m "test: cubrir cambio igualdad y duda con PDF reproducibles"`.
 
 ### 6. Control de calidad y regresiones
 
 [Archivos y pruebas de la tarea 6](2026-12-20-pliego-al-dia-anexo.md#t6)
 
-- [ ] Congelar `tests/key.mjs` antes de leer resultados. Verificar manualmente las 20 respuestas y ambas citas en los PDF generados por `tests/reserved.mjs`. Mantener ejemplos de desarrollo y evaluación separados.
-- [ ] Escribir `tests/gate.test.mjs` y ejecutar `node --test tests/gate.test.mjs`. Observar el fallo por ausencia del evaluador.
-- [ ] Crear `scripts/gate.mjs`. Usar exclusivamente las salidas recién obtenidas en el navegador. Rechazar ID desconocido, repetido o ausente con código 2.
-- [ ] Ejecutar `npm run check` con los casos reservados del anexo. Exigir al menos 9/10 aciertos de cambio y 9/10 de igualdad. La revisión resta cobertura. Una afirmación equivocada, sin cita o con página falsa exige código 1 aunque se alcance el mínimo.
-- [ ] Ejecutar `npm run check -- --mutate`. Exigir que un único dato incorrecto dé código 1. Verificar `npm run check -- --omit` con código 2 y repetir el control íntegro.
-- [ ] Preparar `.github/workflows/pliego.yml`. Repetir los comandos en una copia limpia. Configurar protección de rama únicamente en una futura publicación autorizada.
-- [ ] Guardar con `git add tests scripts/gate.mjs .github/workflows/pliego.yml && git commit -m "ci: bloquear resultados sin respaldo en los PDF"`.
+- [x] Congelar `tests/key.mjs` antes de leer resultados. Verificar manualmente las 20 respuestas y ambas citas en los PDF generados por `tests/reserved.mjs`. Mantener ejemplos de desarrollo y evaluación separados.
+- [x] Escribir `tests/gate.test.mjs` y ejecutar `node --test tests/gate.test.mjs`. Observar el fallo por ausencia del evaluador.
+- [x] Crear `scripts/gate.mjs`. Usar exclusivamente las salidas recién obtenidas en el navegador. Rechazar ID desconocido, repetido o ausente con código 2.
+- [x] Ejecutar `npm run check` con los casos reservados del anexo. Exigir al menos 9/10 aciertos de cambio y 9/10 de igualdad. La revisión resta cobertura. Una afirmación equivocada, sin cita o con página falsa exige código 1 aunque se alcance el mínimo.
+- [x] Ejecutar `npm run check -- --mutate`. Exigir que un único dato incorrecto dé código 1. Verificar `npm run check -- --omit` con código 2 y repetir el control íntegro.
+- [x] Preparar `.github/workflows/pliego.yml`. Repetir los comandos en una copia limpia. Configurar protección de rama únicamente en una futura publicación autorizada.
+- [x] Guardar con `git add tests scripts/gate.mjs .github/workflows/pliego.yml && git commit -m "ci: bloquear resultados sin respaldo en los PDF"`.
 
 ### 7. Cierre técnico y transferencia a proveedores
 
-- [ ] Escribir `README.md` y `README.en.md` con objetivo, requisitos, comandos del anexo, ejemplo con hora de apertura engañosa, límites, códigos de salida y política local de datos.
-- [ ] Registrar en `ORIGEN.md` los tres commits, licencia de PDF.js, autoría de los PDF ficticios y diferencia entre extracción con reglas y evaluación de un modelo.
-- [ ] Completar `docs/aceptacion.md` con versión de Node, navegador, equipo, método, número de aciertos por grupo, revisiones, críticos, p50 y p95 del procesamiento. Registrar costo de API nulo al no llamar a modelos. No declarar que el costo total del trabajo es cero.
-- [ ] Hacer una comprobación manual del [pliego de referencia, páginas 6–7](https://ri.gob.do/wp-content/uploads/2025/08/10.Pliego-de-condiciones-006.pdf#page=6) y la [enmienda 2, página 1](https://ri.gob.do/wp-content/uploads/2025/09/14.Enmienda-No.-2.pdf#page=1). El cierre esperado de recepción es 02/09/2025 a las 14:30 en ambos. Registrar revisión como cobertura perdida y una confusión con las 15:00 como fallo crítico. Mantener los PDF oficiales fuera de Git.
-- [ ] Ejecutar `git add README.md README.en.md ORIGEN.md docs/aceptacion.md && git diff --cached --check && git commit -m "docs: documentar reproducción fuentes y resultados del piloto"`.
-- [ ] Ejecutar la [verificación aislada](2026-12-20-pliego-al-dia-anexo.md#t7). Confirmar que no usa archivos hermanos y que el historial excluye documentos de proveedores. Finalizar localmente sin remoto.
+- [x] Escribir `README.md` y `README.en.md` con objetivo, requisitos, comandos del anexo, ejemplo con hora de apertura engañosa, límites, códigos de salida y política local de datos.
+- [x] Registrar en `ORIGEN.md` los tres commits, licencia de PDF.js, autoría de los PDF ficticios y diferencia entre extracción con reglas y evaluación de un modelo.
+- [x] Completar `docs/aceptacion.md` con versión de Node, navegador, equipo, método, número de aciertos por grupo, revisiones, críticos, p50 y p95 del procesamiento. Registrar costo de API nulo al no llamar a modelos. No declarar que el costo total del trabajo es cero.
+- [x] Hacer una comprobación manual del [pliego de referencia, páginas 6–7](https://ri.gob.do/wp-content/uploads/2025/08/10.Pliego-de-condiciones-006.pdf#page=6) y la [enmienda 2, página 1](https://ri.gob.do/wp-content/uploads/2025/09/14.Enmienda-No.-2.pdf#page=1). El cierre esperado de recepción es 02/09/2025 a las 14:30 en ambos. Registrar revisión como cobertura perdida y una confusión con las 15:00 como fallo crítico. Mantener los PDF oficiales fuera de Git.
+- [x] Ejecutar `git add README.md README.en.md ORIGEN.md docs/aceptacion.md && git diff --cached --check && git commit -m "docs: documentar reproducción fuentes y resultados del piloto"`.
+- [x] Ejecutar la [verificación aislada](2026-12-20-pliego-al-dia-anexo.md#t7). Confirmar que no usa archivos hermanos y que el historial excluye documentos de proveedores. Finalizar localmente sin remoto.
 
 ## Prueba comercial posterior
 

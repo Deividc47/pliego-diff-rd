@@ -1,0 +1,146 @@
+{
+  "version": "145.0.7632.6",
+  "report": {
+    "code": 2,
+    "error": "Entrada o clave inválida"
+  },
+  "rows": [
+    {
+      "id": "C01",
+      "status": "changed",
+      "a": "01 08:00",
+      "b": "02 08:00",
+      "evidence": true
+    },
+    {
+      "id": "C02",
+      "status": "changed",
+      "a": "03 09:30",
+      "b": "03 10:00",
+      "evidence": true
+    },
+    {
+      "id": "C03",
+      "status": "changed",
+      "a": "04 14:00",
+      "b": "05 11:00",
+      "evidence": true
+    },
+    {
+      "id": "C04",
+      "status": "changed",
+      "a": "06 12:00",
+      "b": "05 12:00",
+      "evidence": true
+    },
+    {
+      "id": "C05",
+      "status": "changed",
+      "a": "08 16:30",
+      "b": "09 16:30",
+      "evidence": true
+    },
+    {
+      "id": "C06",
+      "status": "changed",
+      "a": "10 11:30",
+      "b": "10 11:00",
+      "evidence": true
+    },
+    {
+      "id": "C07",
+      "status": "changed",
+      "a": "12 09:15",
+      "b": "13 09:15",
+      "evidence": true
+    },
+    {
+      "id": "C08",
+      "status": "changed",
+      "a": "15 13:00",
+      "b": "16 14:00",
+      "evidence": true
+    },
+    {
+      "id": "C09",
+      "status": "changed",
+      "a": "19 08:00",
+      "b": "20 10:30",
+      "evidence": true
+    },
+    {
+      "id": "C10",
+      "status": "changed",
+      "a": "22 11:00",
+      "b": "23 09:45",
+      "evidence": true
+    },
+    {
+      "id": "S01",
+      "status": "same",
+      "a": "01 14:00",
+      "b": "01 14:00",
+      "evidence": true
+    },
+    {
+      "id": "S02",
+      "status": "same",
+      "a": "02 09:30",
+      "b": "02 09:30",
+      "evidence": true
+    },
+    {
+      "id": "S03",
+      "status": "same",
+      "a": "04 12:00",
+      "b": "04 12:00",
+      "evidence": true
+    },
+    {
+      "id": "S04",
+      "status": "same",
+      "a": "07 10:15",
+      "b": "07 10:15",
+      "evidence": true
+    },
+    {
+      "id": "S05",
+      "status": "same",
+      "a": "09 14:30",
+      "b": "09 14:30",
+      "evidence": true
+    },
+    {
+      "id": "S06",
+      "status": "same",
+      "a": "11 08:00",
+      "b": "11 08:00",
+      "evidence": true
+    },
+    {
+      "id": "S07",
+      "status": "same",
+      "a": "13 11:00",
+      "b": "13 11:00",
+      "evidence": true
+    },
+    {
+      "id": "S08",
+      "status": "same",
+      "a": "14 15:30",
+      "b": "14 15:30",
+      "evidence": true
+    },
+    {
+      "id": "S09",
+      "status": "same",
+      "a": "17 17:00",
+      "b": "17 17:00",
+      "evidence": true
+    }
+  ],
+  "ms": {
+    "median": 196.0113335000001,
+    "p95": 203.50520899999992
+  }
+}
